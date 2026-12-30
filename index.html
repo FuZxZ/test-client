@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Client для Windows — скачать установщик</title>
+  <meta name="description" content="Клиент для вашей подписки VLESS. Системный прокси, режим TUN и управление из трея. Установщик для Windows x64.">
+  <meta name="theme-color" content="#e2f1ff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/valley.png" as="image">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M8 20.5h8M12 17v3"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9.8 13.9a4.8 4.8 0 0 0 6.9.4l3.4-3.5a4.9 4.9 0 0 0-6.9-6.9l-2 2m3 4.2a4.8 4.8 0 0 0-6.9-.4l-3.4 3.5a4.9 4.9 0 0 0 6.9 6.9l2-2"/></symbol>
+    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2.5v9M6.7 5.9a8.6 8.6 0 1 0 10.6 0"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="7.5" rx="2"/><path d="M6.5 6.7h.1m-.1 10.5h.1"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.5 15A3 3 0 0 1 3 12.5V6a3 3 0 0 1 3-3h6.5A3 3 0 0 1 15 4.5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="hero" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="38" height="38">Test Client</a>
+      <nav aria-label="Разделы сайта" id="navigation">
+        <a href="#modes">Режимы</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="small-download" href="https://github.com/FuZxZ/test-client/releases/download/v0.19/TestClient-Setup-0.19.exe">Скачать .exe</a>
+      <button class="burger" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+    </header>
+    <main class="wrap intro" id="main">
+      <div class="pitch">
+        <h1>Test Client<br>для Windows</h1>
+        <p>Подключайтесь по своей подписке, выбирайте сервер по пингу и управляйте VPN прямо из трея.</p>
+        <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.19/TestClient-Setup-0.19.exe"><svg aria-hidden="true"><use href="#win"/></svg>Скачать установщик</a>
+        <div class="meta">Версия 0.19 <i></i> Windows x64 <i></i> <span data-size>26,6 МБ</span></div>
+      </div>
+      <figure class="product">
+        <img id="screen" src="assets/preview.png" width="560" height="700" fetchpriority="high" alt="Test Client, светлая тема. Названия серверов и пинг приведены для примера.">
+        <figcaption class="swatches" role="group" aria-label="Тема на скриншоте">
+          <button type="button" aria-label="Светлая" title="Светлая" aria-pressed="true" data-preview="preview" style="--swatch:#fff"></button>
+          <button type="button" aria-label="Графит" title="Графит" aria-pressed="false" data-preview="theme1" style="--swatch:#172239"></button>
+          <button type="button" aria-label="Мята" title="Мята" aria-pressed="false" data-preview="theme2" style="--swatch:#69dbc0"></button>
+          <button type="button" aria-label="Лаванда" title="Лаванда" aria-pressed="false" data-preview="theme3" style="--swatch:#c3a7ff"></button>
+        </figcaption>
+      </figure>
+    </main>
+    <svg aria-hidden="true" class="birds" viewBox="0 0 135 100">
+      <path d="M5 38q12 0 17 6 4-9 17-11-12 5-16 15-6-7-18-10Zm55-21q9 0 13 3 4-5 12-6-7 3-12 9-5-4-13-6ZM81 67q14 1 21 9 7-10 23-10-13 3-23 15-6-9-21-14Z"/>
+    </svg>
+  </div>
+  <section class="wrap modes" id="modes" aria-labelledby="mode-title">
+    <div>
+      <h2 id="mode-title">Два режима подключения</h2>
+      <div class="switch" role="group" aria-label="Как работает режим">
+        <button type="button" aria-pressed="true" data-mode="proxy">Системный прокси</button>
+        <button type="button" aria-pressed="false" data-mode="tun">TUN</button>
+      </div>
+      <div class="explanation" aria-live="polite">
+        <p data-copy="proxy">Для браузеров и приложений, которые используют настройки прокси Windows. Остальные программы выходят в сеть напрямую.</p>
+        <p data-copy="tun" hidden>Туннель направляет через VPN и трафик приложений, которые игнорируют системный прокси. При выборе TUN подтвердите запрос Windows на права администратора.</p>
+      </div>
+    </div>
+    <div class="route" aria-hidden="true" data-route="proxy">
+      <div class="track"><span></span><span></span><span></span></div>
+      <div class="node"><div><svg><use href="#monitor"/></svg></div><b id="scope">Браузер</b></div>
+      <div class="node"><img src="assets/mark.svg" width="80" height="80" alt=""><b id="gateway">Прокси</b></div>
+      <div class="node"><div><svg><use href="#server"/></svg></div><b>Сервер</b></div>
+    </div>
+  </section>
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="instructions">
+        <h2 id="install-title">Как подключиться</h2>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#monitor"/></svg><div><h3>Запустите установщик</h3><p>Выберите папку и укажите, нужен ли ярлык на рабочем столе. Откройте Test Client из меню «Пуск».</p></div></li>
+          <li><svg aria-hidden="true"><use href="#link"/></svg><div><h3>Добавьте свою подписку</h3><p>Откройте «Подписка», вставьте полную HTTPS-ссылку от провайдера или ссылку VLESS и нажмите «Добавить подписку».</p></div></li>
+          <li><svg aria-hidden="true"><use href="#power"/></svg><div><h3>Выберите сервер и режим</h3><p>Нажмите «Пинг», чтобы сравнить задержку. Выберите сервер в списке и нажмите «Подключить».</p></div></li>
+        </ul>
+      </div>
+      <aside class="release" aria-label="Установщик Windows">
+        <img src="assets/mark.svg" alt="" width="52" height="52">
+        <h3>Test Client 0.19</h3>
+        <p>Windows 10 или 11, x64<br>.NET Framework 4.8 или новее</p>
+        <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.19/TestClient-Setup-0.19.exe"><svg aria-hidden="true"><use href="#win"/></svg>Скачать Setup.exe</a>
+        <p class="note">Установщик без цифровой подписи. Windows может показать предупреждение о неизвестном издателе.</p>
+        <details class="hash">
+          <summary>Контрольная сумма SHA-256</summary>
+          <code id="digest">a07f0b1153507735ef703ce2cce4e8bef7aafb05b970f6d086ba5ff83f6fc217</code>
+          <button id="copy-button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Скопировать</span></button>
+        </details>
+      </aside>
+    </div>
+  </section>
+  <section class="wrap answers" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Частые вопросы</h2>
+    <div>
+      <details><summary>Подписка входит в комплект?</summary><p>Test Client — клиент для вашей подписки. Ссылку и доступ к серверам выдаёт ваш провайдер. Вводите ссылку только в установленном приложении. На скриншоте показаны примеры серверов и задержки.</p></details>
+      <details><summary>Как обновиться с предыдущей версии?</summary><p>Завершите работу старой версии, в том числе в трее. Запустите установщик под той же учётной записью Windows. Test Client использует сохранённые настройки и список серверов.</p></details>
+      <details><summary>Как управлять VPN из трея?</summary><p>Щёлкните правой кнопкой мыши по значку T рядом с часами, чтобы подключиться, отключиться, открыть настройки или выйти. Жёлтая метка означает подключение, зелёная — активное соединение. Левый щелчок возвращает окно.</p></details>
+      <details><summary>Как полностью закрыть или удалить приложение?</summary><p>По умолчанию кнопка закрытия скрывает окно в трей. Для полного выхода выберите «Выйти» в меню значка T. Удалить Test Client можно в разделе «Приложения» параметров Windows. Данные подписки и настройки сохранятся в профиле пользователя.</p></details>
+    </div>
+  </section>
+  <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">Test Client</a><a href="#install">Установка для Windows</a></footer>
+</body>
+</html>
