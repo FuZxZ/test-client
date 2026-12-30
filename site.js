@@ -9,7 +9,7 @@ for (const item of all('[data-preview]')) {
   item.addEventListener('click', () => {
     choose(all('[data-preview]'), item);
     screenshot.src = 'assets/'+item.dataset.preview+'.png';
-    screenshot.alt = 'Test VPN. Тема «'+item.title+'». Названия серверов и пинг приведены для примера.';
+    screenshot.alt = 'Test Client. Тема «'+item.title+'». Названия серверов и пинг приведены для примера.';
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && screenshot.animate) {
       screenshot.animate([{opacity:.7,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:225,easing:'ease-out'});
     }

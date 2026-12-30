@@ -154,5 +154,25 @@ footer .brand{font-size:19px}
 .release-stack{display:grid;gap:22px;min-width:0;width:100%}
 .release-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .release-tag{background:#e8f1ff;color:#2059d7;font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:9px;padding:5px 10px}
-.android-shortcut{display:inline-flex;margin-top:16px;color:#164bc8;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:720px){.release-stack{gap:16px}.android-shortcut{margin-top:13px}}
+.downloads{display:flex;gap:12px;flex-wrap:wrap}
+.downloads .download{min-height:56px;font-size:16px;padding:0 20px;gap:10px;border-radius:12px}
+.downloads .apk{background:#ffffffeb;color:#1746ac;border:1px solid #b2cbf1;box-shadow:0 4px 14px #2356aa18}
+.downloads .apk:hover{background:#fff;box-shadow:0 7px 22px #2356aa29}
+.pitch p{max-width:23em;text-wrap:pretty}
+.release-tag{font-size:14px}
+#downloads{scroll-margin-top:28px}
+@media(min-width:721px) and (max-width:1040px){
+  .downloads{flex-direction:column;align-items:flex-start;gap:9px}
+  .downloads .download{width:242px;min-height:48px}
+  .pitch{padding-bottom:30px}
+  .pitch p{margin-block:15px 20px;max-width:94%}
+  .meta{font-size:14px;gap:6px;flex-wrap:wrap}
+}
+@media(max-width:720px){
+  .release-stack{gap:16px}
+  .downloads{flex-direction:column;align-items:center}
+  .downloads .download{width:min(100%,287px);min-height:52px}
+  .meta{font-size:14px;gap:6px;flex-wrap:wrap}
+  .pitch p{max-width:22em}
+}
+@media(max-width:400px){.meta span:first-child{width:100%}.meta i:first-of-type{display:none}.meta{row-gap:2px}}
