@@ -149,3 +149,10 @@ footer .brand{font-size:19px}
 }
 @media(max-width:370px){.small-download{display:none}.meta{gap:6px}.pitch p{font-size:16px}.release{padding:20px}.release .download{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Android download card */
+.release-stack{display:grid;gap:22px;min-width:0;width:100%}
+.release-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.release-tag{background:#e8f1ff;color:#2059d7;font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:9px;padding:5px 10px}
+.android-shortcut{display:inline-flex;margin-top:16px;color:#164bc8;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.release-stack{gap:16px}.android-shortcut{margin-top:13px}}

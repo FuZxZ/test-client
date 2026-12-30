@@ -39,22 +39,3 @@ document.addEventListener('keydown', e=>{
     burger.focus();
   }
 });
-const copy = get('#copy-button');
-const hash = get('#digest');
-let timer;
-copy.addEventListener('click',async ()=>{
-  clearTimeout(timer);
-  const text = copy.querySelector('span');
-  try {
-    await navigator.clipboard.writeText(hash.textContent.trim());
-    text.textContent = 'Скопировано';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(hash);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    text.textContent = 'Выделено для копирования';
-  }
-  timer = setTimeout(()=>text.textContent='Скопировать',3000);
-});

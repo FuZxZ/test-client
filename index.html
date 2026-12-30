@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Client для Windows — скачать установщик</title>
-  <meta name="description" content="Клиент для вашей подписки VLESS. Системный прокси, режим TUN и управление из трея. Установщик для Windows x64.">
+  <title>Test Client — скачать для Windows и Android</title>
+  <meta name="description" content="Клиент для вашей подписки VLESS. Системный прокси, режим TUN и управление из трея. Установщики для Windows x64 и Android ARM64.">
   <meta name="theme-color" content="#e2f1ff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/valley.png" as="image">
@@ -38,6 +38,7 @@
         <p>Подключайтесь по своей подписке, выбирайте сервер по пингу и управляйте VPN прямо из трея.</p>
         <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.19/TestClient-Setup-0.19.exe"><svg aria-hidden="true"><use href="#win"/></svg>Скачать установщик</a>
         <div class="meta">Версия 0.19 <i></i> Windows x64 <i></i> <span data-size>26,6 МБ</span></div>
+        <a class="android-shortcut" href="#android">Скачать для Android →</a>
       </div>
       <figure class="product">
         <img id="screen" src="assets/preview.png" width="560" height="700" fetchpriority="high" alt="Test Client, светлая тема. Названия серверов и пинг приведены для примера.">
@@ -82,18 +83,22 @@
           <li><svg aria-hidden="true"><use href="#power"/></svg><div><h3>Выберите сервер и режим</h3><p>Нажмите «Пинг», чтобы сравнить задержку. Выберите сервер в списке и нажмите «Подключить».</p></div></li>
         </ul>
       </div>
+      <div class="release-stack">
       <aside class="release" aria-label="Установщик Windows">
         <img src="assets/mark.svg" alt="" width="52" height="52">
         <h3>Test Client 0.19</h3>
         <p>Windows 10 или 11, x64<br>.NET Framework 4.8 или новее</p>
         <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.19/TestClient-Setup-0.19.exe"><svg aria-hidden="true"><use href="#win"/></svg>Скачать Setup.exe</a>
         <p class="note">Установщик без цифровой подписи. Windows может показать предупреждение о неизвестном издателе.</p>
-        <details class="hash">
-          <summary>Контрольная сумма SHA-256</summary>
-          <code id="digest">a07f0b1153507735ef703ce2cce4e8bef7aafb05b970f6d086ba5ff83f6fc217</code>
-          <button id="copy-button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Скопировать</span></button>
-        </details>
       </aside>
+      <aside class="release android-release" id="android" aria-label="Установщик Android">
+        <div class="release-head"><img src="assets/mark.svg" alt="" width="52" height="52"><span class="release-tag">ANDROID</span></div>
+        <h3>Test Client 0.15</h3>
+        <p>Android 8.0 и новее, ARM64<br>12,7 МБ · Подписанный APK</p>
+        <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/android-v0.15/Test-Client-0.15.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M10 5.5h4M10 18.5h4"/></svg>Скачать APK</a>
+        <p class="note">Если установлен прежний Test VPN, сохраните настройки и удалите его перед установкой этой версии.</p>
+      </aside>
+      </div>
     </div>
   </section>
   <section class="wrap answers" id="faq" aria-labelledby="faq-title">
