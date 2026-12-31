@@ -1,123 +1,548 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Client — скачать для Windows и Android</title>
-  <meta name="description" content="Клиент для вашей подписки VLESS. Системный прокси, режим TUN и управление из трея. Установщики для Windows x64 и Android ARM64.">
-  <meta name="theme-color" content="#e2f1ff">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/valley.png" as="image">
-  <link rel="stylesheet" href="site.css?v=020">
-  <script defer src="site.js?v=020"></script>
-</head>
-<body>
-  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></symbol>
-    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M8 20.5h8M12 17v3"/></symbol>
-    <symbol id="link" viewBox="0 0 24 24"><path d="M9.8 13.9a4.8 4.8 0 0 0 6.9.4l3.4-3.5a4.9 4.9 0 0 0-6.9-6.9l-2 2m3 4.2a4.8 4.8 0 0 0-6.9-.4l-3.4 3.5a4.9 4.9 0 0 0 6.9 6.9l2-2"/></symbol>
-    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2.5v9M6.7 5.9a8.6 8.6 0 1 0 10.6 0"/></symbol>
-    <symbol id="server" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7.5" rx="2"/><rect x="2.5" y="13.5" width="19" height="7.5" rx="2"/><path d="M6.5 6.7h.1m-.1 10.5h.1"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.5 15A3 3 0 0 1 3 12.5V6a3 3 0 0 1 3-3h6.5A3 3 0 0 1 15 4.5"/></symbol>
-  </svg>
-  <a class="skip" href="#main">К содержанию</a>
-  <div class="hero" id="top">
-    <header class="wrap">
-      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="38" height="38">Test Client</a>
-      <nav aria-label="Разделы сайта" id="navigation">
-        <a href="#modes">Режимы</a>
-        <a href="#install">Установка</a>
-        <a href="#faq">Вопросы</a>
-      </nav>
-      <a class="small-download" href="#downloads">Скачать</a>
-      <button class="burger" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
-    </header>
-    <main class="wrap intro" id="main">
-      <div class="pitch">
-        <h1>Test Client</h1>
-        <p>VPN для Windows и Android с вашей подпиской. Переключайте соединение из шторки телефона или сочетанием клавиш на компьютере.</p>
-        <div class="downloads">
-          <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.21/TestClient-Setup-0.21.exe"><svg aria-hidden="true"><use href="#win"/></svg>Скачать для Windows</a>
-          <a class="download apk" href="https://github.com/FuZxZ/test-client/releases/download/v0.21/TestClient-0.21.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18a10 10 0 0 1 20 0ZM7.4 9.1 5 5m11.6 4.1L19 5" stroke-width="1.7" fill="currentColor"/><circle cx="7.5" cy="14" r="1.25" fill="white" stroke="none"/><circle cx="16.5" cy="14" r="1.25" fill="white" stroke="none"/></svg>Скачать для Android</a>
-        </div>
-        <div class="meta"><span>Версия 0.21</span><i></i><span>Windows x64</span><i></i><span>Android 8+ ARM64</span></div>
-      </div>
-      <figure class="product">
-        <img id="screen" src="assets/preview.png" width="560" height="700" fetchpriority="high" alt="Test Client, светлая тема. Названия серверов и пинг приведены для примера.">
-        <figcaption class="swatches" role="group" aria-label="Тема на скриншоте">
-          <button type="button" aria-label="Светлая" title="Светлая" aria-pressed="true" data-preview="preview" style="--swatch:#fff"></button>
-          <button type="button" aria-label="Графит" title="Графит" aria-pressed="false" data-preview="theme1" style="--swatch:#172239"></button>
-          <button type="button" aria-label="Мята" title="Мята" aria-pressed="false" data-preview="theme2" style="--swatch:#69dbc0"></button>
-          <button type="button" aria-label="Лаванда" title="Лаванда" aria-pressed="false" data-preview="theme3" style="--swatch:#c3a7ff"></button>
-        </figcaption>
-      </figure>
-    </main>
-    <svg aria-hidden="true" class="birds" viewBox="0 0 135 100">
-      <path d="M5 38q12 0 17 6 4-9 17-11-12 5-16 15-6-7-18-10Zm55-21q9 0 13 3 4-5 12-6-7 3-12 9-5-4-13-6ZM81 67q14 1 21 9 7-10 23-10-13 3-23 15-6-9-21-14Z"/>
+<html lang="ru" data-theme="5">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'"
+    />
+    <title>Test Client — VPN для Windows и Android</title>
+    <meta
+      name="description"
+      content="Скачайте Test Client для Windows и Android. Подключение по ссылке VLESS, избранные серверы, пинг и автоматическое обновление с GitHub."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css?v=22" />
+    <script defer src="site.js?v=22"></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      class="icons"
+      aria-hidden="true"
+    >
+      <symbol id="win" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"
+        />
+      </symbol>
+      <symbol id="monitor" viewBox="0 0 24 24">
+        <rect x="2.5" y="3.5" width="19" height="13" rx="2.5" />
+        <path d="M8 20.5h8M12 17v3" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path
+          d="M9.8 13.9a4.8 4.8 0 0 0 6.9.4l3.4-3.5a4.9 4.9 0 0 0-6.9-6.9l-2 2m3 4.2a4.8 4.8 0 0 0-6.9-.4l-3.4 3.5a4.9 4.9 0 0 0 6.9 6.9l2-2"
+        />
+      </symbol>
+      <symbol id="power" viewBox="0 0 24 24">
+        <path d="M12 2.5v9M6.7 5.9a8.6 8.6 0 1 0 10.6 0" />
+      </symbol>
+      <symbol id="server" viewBox="0 0 24 24">
+        <rect x="2.5" y="3" width="19" height="7.5" rx="2" />
+        <rect x="2.5" y="13.5" width="19" height="7.5" rx="2" />
+        <path d="M6.5 6.7h.1m-.1 10.5h.1" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path
+          d="M4.5 15A3 3 0 0 1 3 12.5V6a3 3 0 0 1 3-3h6.5A3 3 0 0 1 15 4.5"
+        />
+      </symbol>
+
+      <symbol id="robot" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M1 18a11 11 0 0 1 5.3-9.2L4.1 5a.7.7 0 0 1 1.2-.7l2.2 3.8a12 12 0 0 1 9 0l2.2-3.8a.7.7 0 0 1 1.2.7l-2.2 3.8A11 11 0 0 1 23 18ZM6.7 14a1.1 1.1 0 1 0 .01-2.2A1.1 1.1 0 0 0 6.7 14Zm10.6 0a1.1 1.1 0 1 0 .01-2.2A1.1 1.1 0 0 0 17.3 14Z"
+        />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 2 3 6.4 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1z" />
+      </symbol>
+      <symbol id="refresh" viewBox="0 0 24 24">
+        <path d="M21 5v6h-6M3 19v-6h6M4 8a9 9 0 0 1 17 2M3 14a9 9 0 0 0 17 2" />
+      </symbol>
+      <symbol id="qr" viewBox="0 0 24 24">
+        <path
+          d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3h-2v4m7-7v3m-3 3h3v1"
+        />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M3 8h18M3 16h18" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+      <symbol id="palette" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 0 0 0 20c4 0 0-5 3-6s7 0 7-5c0-5-5-9-10-9Z" />
+        <circle cx="7" cy="11" r="1" />
+        <circle cx="11" cy="7" r="1" />
+        <circle cx="16" cy="9" r="1" />
+      </symbol>
     </svg>
-  </div>
-  <section class="wrap modes" id="modes" aria-labelledby="mode-title">
-    <div>
-      <h2 id="mode-title">Два режима в Windows</h2>
-      <div class="switch" role="group" aria-label="Как работает режим">
-        <button type="button" aria-pressed="true" data-mode="proxy">Системный прокси</button>
-        <button type="button" aria-pressed="false" data-mode="tun">TUN</button>
+    <main>
+      <section class="hero" id="top">
+        <div class="land" aria-hidden="true"></div>
+        <div class="shimmer" aria-hidden="true"></div>
+        <div class="dust" aria-hidden="true"></div>
+        <header class="wrap">
+          <a class="brand" href="#top"
+            ><img src="assets/mark.svg" width="37" height="37" alt="" />Test
+            Client</a
+          >
+          <nav id="links">
+            <a href="#features">Возможности</a><a href="#install">Установка</a
+            ><a href="#faq">Вопросы</a>
+          </nav>
+          <div class="actions">
+            <button
+              id="theme"
+              class="icon"
+              aria-label="Переключить тему"
+              title="Оформление"
+            >
+              <svg aria-hidden="true"><use href="#palette" /></svg></button
+            ><a class="gh" href="https://github.com/FuZxZ/test-client"
+              >GitHub <svg aria-hidden="true"><use href="#arrow" /></svg></a
+            ><button
+              class="burger icon"
+              aria-label="Меню"
+              aria-expanded="false"
+              aria-controls="links"
+            >
+              <svg aria-hidden="true"><use href="#menu" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="wrap stage">
+          <div class="intro">
+            <a
+              class="version"
+              href="https://github.com/FuZxZ/test-client/releases/tag/v0.22"
+              ><i></i> Версия 0.22
+              <span
+                >Что нового
+                <svg aria-hidden="true"><use href="#arrow" /></svg></span
+            ></a>
+            <h1>Test Client</h1>
+            <p>
+              VPN для Windows и Android с вашей подпиской. Выберите сервер и
+              подключитесь в один клик.
+            </p>
+            <div class="downloads">
+              <a
+                class="btn primary"
+                href="https://github.com/FuZxZ/test-client/releases/download/v0.22/TestClient-Setup-0.22.exe"
+                ><svg aria-hidden="true"><use href="#win" /></svg> Скачать для
+                Windows</a
+              ><a
+                class="btn secondary"
+                href="https://github.com/FuZxZ/test-client/releases/download/v0.22/TestClient-0.22.apk"
+                ><svg aria-hidden="true"><use href="#robot" /></svg> Скачать для
+                Android</a
+              >
+            </div>
+            <div class="requirements">
+              Windows x64 <b>·</b> Android 8+ ARM64
+              <button class="qr-open" aria-label="QR-код для телефона">
+                <svg aria-hidden="true"><use href="#qr" /></svg> QR-код
+              </button>
+            </div>
+          </div>
+          <div class="display">
+            <div
+              class="demo"
+              role="group"
+              aria-label="Интерактивная демонстрация клиента"
+            >
+              <div class="titlebar">
+                <img src="assets/mark.svg" width="24" height="24" alt="" />Test
+                Client
+                <button id="info" title="Как работает демо">
+                  Демо <span>?</span>
+                </button>
+              </div>
+              <div class="banner">
+                <div>
+                  <div class="statusline">
+                    <small id="state" aria-live="polite">Отключено</small
+                    ><small id="time" aria-hidden="true"></small>
+                  </div>
+                  <strong id="country">Германия</strong>
+                  <div class="modes">
+                    <button aria-pressed="true" data-mode="proxy">
+                      Системный прокси</button
+                    ><button aria-pressed="false" data-mode="tun">TUN</button>
+                  </div>
+                </div>
+                <button id="connect">
+                  <svg aria-hidden="true"><use href="#power" /></svg>
+                  <span>Подключить</span>
+                </button>
+              </div>
+              <div class="tools">
+                Серверы <span id="amount"></span
+                ><button aria-pressed="false" id="favorites">
+                  <svg aria-hidden="true"><use href="#star" /></svg>
+                  Избранное</button
+                ><button id="ping">
+                  <svg aria-hidden="true"><use href="#refresh" /></svg> Пинг
+                </button>
+              </div>
+              <label class="search"
+                ><svg aria-hidden="true"><use href="#search" /></svg>
+                <input
+                  type="search"
+                  placeholder="Поиск сервера"
+                  aria-label="Поиск демонстрационного сервера"
+                  autocomplete="off"
+              /></label>
+              <template id="serverRow"
+                ><div class="server">
+                  <button class="pick">
+                    <img alt="" /><span></span><small></small
+                    ><svg aria-hidden="true"><use href="#check" /></svg>
+                  </button>
+                  <button class="star">
+                    <svg aria-hidden="true"><use href="#star" /></svg>
+                  </button></div
+              ></template>
+              <div
+                id="servers"
+                role="group"
+                aria-label="Примеры серверов"
+              ></div>
+              <div id="hint" role="status">Демо без подключения к сети</div>
+            </div>
+            <div
+              class="themes"
+              id="themes"
+              role="group"
+              aria-label="Темы оформления"
+            >
+              <span>Тема</span
+              ><button
+                data-skin="5"
+                title="Ночь"
+                aria-label="Ночь"
+                aria-pressed="true"
+              ></button
+              ><button
+                data-skin="0"
+                title="Светлая"
+                aria-label="Светлая"
+                aria-pressed="false"
+              ></button
+              ><button
+                data-skin="1"
+                title="Графит"
+                aria-label="Графит"
+                aria-pressed="false"
+              ></button
+              ><button
+                data-skin="2"
+                title="Мята"
+                aria-label="Мята"
+                aria-pressed="false"
+              ></button
+              ><button
+                data-skin="3"
+                title="Лаванда"
+                aria-label="Лаванда"
+                aria-pressed="false"
+              ></button
+              ><button
+                data-skin="6"
+                title="Закат"
+                aria-label="Закат"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+        </div>
+        <a class="down" href="#features" aria-label="К возможностям"
+          ><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg
+        ></a>
+      </section>
+      <section class="wrap block reveal" id="features">
+        <div class="eyebrow">Возможности</div>
+        <h2>Подключение под рукой</h2>
+        <div class="features">
+          <article>
+            <div class="illustration keys">
+              <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F8</kbd>
+            </div>
+            <h3>Горячие клавиши</h3>
+            <p>
+              Назначьте сочетание клавиш в настройках Windows. Переключайте VPN,
+              пока клиент свёрнут в трей.
+            </p>
+          </article>
+          <article>
+            <div class="illustration tile">
+              <button
+                id="tile"
+                aria-label="Test Client · пример плитки в шторке Android"
+                aria-pressed="true"
+              >
+                <svg aria-hidden="true"><use href="#power" /></svg> Test Client
+              </button>
+            </div>
+            <h3>Плитка Android</h3>
+            <p>
+              Добавьте Test Client в шторку телефона и управляйте подключением с
+              панели быстрых настроек.
+            </p>
+          </article>
+          <article>
+            <div class="illustration update">
+              <svg aria-hidden="true"><use href="#refresh" /></svg>
+              <span>0.22</span>
+            </div>
+            <h3>Автообновление</h3>
+            <p>
+              Клиент скачает новую версию с GitHub и проверит файл. Вы решаете,
+              когда установить обновление.
+            </p>
+          </article>
+        </div>
+        <div class="route">
+          <div>
+            <h3>Какой режим выбрать?</h3>
+            <p id="routeText">
+              Системный прокси работает с браузерами и программами, которые
+              используют настройки прокси Windows. Остальной трафик идёт
+              напрямую.
+            </p>
+            <div class="segments">
+              <button data-route="proxy" aria-pressed="true">
+                Системный прокси</button
+              ><button data-route="tun" aria-pressed="false">TUN</button>
+            </div>
+          </div>
+          <div class="map" aria-hidden="true">
+            <div>
+              <svg aria-hidden="true"><use href="#monitor" /></svg
+              ><span>Windows</span>
+            </div>
+            <i></i>
+            <div>
+              <svg aria-hidden="true"><use href="#power" /></svg
+              ><span>Test Client</span>
+            </div>
+            <i></i>
+            <div>
+              <svg aria-hidden="true"><use href="#server" /></svg
+              ><span>Сервер</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block reveal" id="install">
+        <div class="eyebrow">Установка</div>
+        <h2>Начните с подписки</h2>
+        <p>
+          Понадобится ссылка от провайдера VLESS. Вставляйте её только в
+          приложении.
+        </p>
+        <div class="platforms">
+          <article id="windows">
+            <h3>
+              <svg aria-hidden="true"><use href="#win" /></svg> Windows
+            </h3>
+            <span>x64 · .NET Framework 4.8+</span>
+            <ol>
+              <li>
+                Скачайте и запустите установщик. Если старая версия открыта,
+                закройте её через трей.
+              </li>
+              <li>Откройте «Подписка» и вставьте ссылку.</li>
+              <li>
+                Выберите сервер и нажмите «Подключить». Для TUN подтвердите
+                запрос прав администратора.
+              </li>
+            </ol>
+            <a
+              class="btn primary"
+              href="https://github.com/FuZxZ/test-client/releases/download/v0.22/TestClient-Setup-0.22.exe"
+              >Скачать установщик
+              <svg aria-hidden="true"><use href="#arrow" /></svg></a
+            ><small>EXE · 27,1 МБ · без цифровой подписи Windows</small>
+          </article>
+          <article id="android">
+            <h3>
+              <svg aria-hidden="true"><use href="#robot" /></svg> Android
+            </h3>
+            <span>Android 8+ · ARM64</span>
+            <ol>
+              <li>
+                Скачайте и откройте APK. При необходимости разрешите установку
+                из этого источника.
+              </li>
+              <li>Добавьте ссылку через раздел «Подписка».</li>
+              <li>
+                Выберите сервер, нажмите «Подключить» и подтвердите системный
+                запрос VPN.
+              </li>
+            </ol>
+            <div class="mobile">
+              <a
+                class="btn primary"
+                href="https://github.com/FuZxZ/test-client/releases/download/v0.22/TestClient-0.22.apk"
+                >Скачать APK
+                <svg aria-hidden="true"><use href="#arrow" /></svg></a
+              ><button class="btn qr-open" aria-label="QR-код для Android">
+                <svg aria-hidden="true"><use href="#qr" /></svg>
+              </button>
+            </div>
+            <small id="apkSize">APK · 13,1 МБ · ARM64</small>
+          </article>
+        </div>
+        <details class="verify">
+          <summary>Проверить скачанный файл по SHA-256</summary>
+          <p>
+            Выберите установщик 0.22 или APK. Браузер сравнит контрольную сумму
+            файла с указанной в релизе. Файл останется на устройстве.
+          </p>
+          <button class="btn secondary" id="choose">Выбрать файл</button
+          ><input id="file" type="file" accept=".apk,.exe" hidden />
+          <p id="result" role="status"></p>
+          <div class="hash">
+            Windows
+            <code
+              >ef5c63833524f144f2a32e0d9daacdc649c0d49121d39a98963aab177db1b4ef</code
+            >
+          </div>
+          <div class="hash">
+            Android
+            <code
+              >dc9c03efed9958335d5f949e6b131374755f484740ff8baa1d82b13aa8ffd68a</code
+            >
+          </div>
+        </details>
+      </section>
+      <section class="wrap block reveal" id="faq">
+        <div class="eyebrow">Помощь</div>
+        <h2>Частые вопросы</h2>
+        <div class="answers">
+          <details>
+            <summary>Входит ли подписка в комплект?</summary>
+            <p>
+              Нет, Test Client работает с вашей подпиской. Ссылку HTTPS или
+              VLESS выдаёт провайдер. В демо на сайте серверы и задержки
+              показаны для примера.
+            </p>
+          </details>
+          <details>
+            <summary>Как добавить сервер в избранное?</summary>
+            <p>
+              Нажмите звезду рядом с сервером. Он переместится наверх. Кнопка
+              «Избранное» оставит в списке только отмеченные серверы. Выбор
+              сохраняется на этом устройстве.
+            </p>
+          </details>
+          <details>
+            <summary>Где поменять тему и отключить анимации?</summary>
+            <p>
+              В Windows откройте «Настройки → Вид», на Android — «Настройки →
+              Оформление». Можно выбрать одну из шести тем или следовать
+              системной. Тема сайта сохраняется отдельно в браузере.
+            </p>
+          </details>
+          <details>
+            <summary>Как обновиться до 0.22?</summary>
+            <p>
+              В 0.21 откройте «Обновления Test Client» в настройках. В Windows
+              этот раздел на вкладке «Вид». Отключите VPN и подтвердите
+              установку. Для более ранних версий скачайте установщик или APK
+              выше и установите поверх старой версии.
+            </p>
+            <p>
+              При включённом автообновлении клиент проверяет GitHub при запуске
+              и затем раз в шесть часов. На Android для проверки нужно открыть
+              приложение. Загрузка может расходовать мобильный трафик.
+            </p>
+          </details>
+          <details>
+            <summary>Как добавить кнопку в шторку Android?</summary>
+            <p>
+              Подключитесь один раз. В «Настройки → Соединение» выберите
+              «Добавить VPN в шторку» или добавьте плитку Test Client вручную
+              через редактор быстрых настроек Android.
+            </p>
+          </details>
+          <details>
+            <summary>Как отключить VPN на Android?</summary>
+            <p>
+              Нажмите «Отключить» в приложении, плитку в шторке или действие в
+              уведомлении. Если старая версия не отвечает, выберите Test Client
+              в системных настройках VPN Android и отключите соединение.
+              Обновите приложение поверх текущей версии.
+            </p>
+          </details>
+          <details>
+            <summary>Как закрыть Test Client на Windows?</summary>
+            <p>
+              По умолчанию крестик скрывает клиент в трее. Нажмите правой
+              кнопкой на значок T рядом с часами и выберите «Выйти». Поведение
+              окна можно изменить на вкладке «Вид».
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"
+        ><img src="assets/mark.svg" width="30" height="30" alt="" />Test
+        Client</a
+      ><button id="motion" aria-pressed="true">Анимации</button
+      ><a href="https://github.com/FuZxZ/test-client/releases"
+        >Релизы <svg aria-hidden="true"><use href="#arrow" /></svg
+      ></a>
+    </footer>
+    <dialog id="modal">
+      <button class="close icon" aria-label="Закрыть">×</button>
+      <div id="qrPanel">
+        <h3>Открыть на Android</h3>
+        <img
+          src="assets/mobile.svg"
+          width="222"
+          height="222"
+          alt="QR-код для раздела Android"
+        />
+        <p>Наведите камеру телефона, чтобы открыть страницу загрузки APK.</p>
+        <button class="btn primary" id="copy">
+          <svg aria-hidden="true"><use href="#copy" /></svg> Скопировать ссылку
+        </button>
+        <p id="copyStatus" role="status"></p>
       </div>
-      <div class="explanation" aria-live="polite">
-        <p data-copy="proxy">Для браузеров и приложений, которые используют настройки прокси Windows. Остальные программы выходят в сеть напрямую.</p>
-        <p data-copy="tun" hidden>Туннель направляет через VPN и трафик приложений, которые игнорируют системный прокси. При выборе TUN подтвердите запрос Windows на права администратора.</p>
+      <div id="demoPanel">
+        <h3>Попробуйте клиент</h3>
+        <p>
+          Выберите страну, поставьте звезду или переключите режим. Кнопка
+          подключения запускает демонстрацию с таймером.
+        </p>
+        <p>
+          Все серверы и задержки условные. Сайт не включает VPN и не запрашивает
+          ключ подписки.
+        </p>
+        <button class="btn primary close">Понятно</button>
       </div>
-    </div>
-    <div class="route" aria-hidden="true" data-route="proxy">
-      <div class="track"><span></span><span></span><span></span></div>
-      <div class="node"><div><svg><use href="#monitor"/></svg></div><b id="scope">Браузер</b></div>
-      <div class="node"><img src="assets/mark.svg" width="80" height="80" alt=""><b id="gateway">Прокси</b></div>
-      <div class="node"><div><svg><use href="#server"/></svg></div><b>Сервер</b></div>
-    </div>
-  </section>
-  <section class="install" id="install" aria-labelledby="install-title">
-    <div class="wrap">
-      <div class="instructions">
-        <h2 id="install-title">Как подключиться</h2>
-        <p style="margin-top:18px">Установите версию 0.21 один раз. Следующие обновления Test Client загрузит с GitHub и предложит установить прямо в приложении.</p>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#monitor"/></svg><div><h3>Установите Test Client</h3><p>В Windows запустите Setup.exe. На телефоне откройте APK и подтвердите установку.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#link"/></svg><div><h3>Добавьте свою подписку</h3><p>Откройте «Подписка», вставьте полную HTTPS-ссылку от провайдера или ссылку VLESS и нажмите «Добавить подписку».</p></div></li>
-          <li><svg aria-hidden="true"><use href="#power"/></svg><div><h3>Выберите сервер</h3><p>Нажмите «Пинг», чтобы сравнить задержку. Нажмите «Подключить». На Android при первом запуске разрешите создание VPN.</p></div></li>
-          <li><svg aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4M10 18.5h4"/></svg><div><h3>Добавьте плитку на Android</h3><p>Откройте «Настройки → Соединение → Добавить VPN в шторку». Если система не показывает запрос, откройте редактор быстрых настроек и перетащите Test Client в шторку.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#win"/></svg><div><h3>Назначьте сочетание в Windows</h3><p>Откройте «Настройки → Вид → Переключать VPN». Выберите Ctrl + Shift и одну из клавиш F8, F9 или F10. Сочетание работает и при свёрнутом в трей окне.</p></div></li>
-        </ul>
-      </div>
-      <div class="release-stack" id="downloads">
-      <aside class="release" aria-label="Установщик Windows">
-        <div class="release-head"><img src="assets/mark.svg" alt="" width="52" height="52"><span class="release-tag">WINDOWS</span></div>
-        <h3>Test Client 0.21</h3>
-        <p>Windows 10 или 11, x64<br>26,6 МБ · .NET Framework 4.8+</p>
-        <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.21/TestClient-Setup-0.21.exe"><svg aria-hidden="true"><use href="#win"/></svg>Скачать Setup.exe</a>
-        <p class="note">Установщик без цифровой подписи. Windows может показать предупреждение о неизвестном издателе.</p>
-        <details class="hash"><summary>SHA-256 установщика</summary><code>56442b835fbe42cb9f484442528765a296adf4d863b5492f249a7a99fdfc0070</code></details>
-      </aside>
-      <aside class="release android-release" id="android" aria-label="Установщик Android">
-        <div class="release-head"><img src="assets/mark.svg" alt="" width="52" height="52"><span class="release-tag">ANDROID</span></div>
-        <h3>Test Client 0.21</h3>
-        <p>Android 8.0 и новее, ARM64<br>12,6 МБ · Подписанный APK</p>
-        <a class="download" href="https://github.com/FuZxZ/test-client/releases/download/v0.21/TestClient-0.21.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M10 5.5h4M10 18.5h4"/></svg>Скачать APK</a>
-        <p class="note">Обновление ставится поверх Test Client 0.15 и 0.20 с этого сайта. Для старого Test VPN с другой подписью заранее сохраните ссылку подписки.</p>
-        <details class="hash"><summary>SHA-256 APK</summary><code>9ea26664be02345d7e9ab00ade9edcc249efc235fc29b3348e8461cc848d80d0</code></details>
-      </aside>
-      </div>
-    </div>
-  </section>
-  <section class="wrap answers" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Частые вопросы</h2>
-    <div>
-      <details><summary>Подписка входит в комплект?</summary><p>Test Client — клиент для вашей подписки. Ссылку и доступ к серверам выдаёт ваш провайдер. Вводите ссылку только в установленном приложении. На скриншоте показаны примеры серверов и задержки.</p></details>
-      <details><summary>Как работает автообновление?</summary><p>Установите 0.21 вручную один раз. В дальнейшем Test Client сам проверит GitHub при запуске и затем раз в шесть часов. На Android для проверки откройте приложение. Загрузка может расходовать мобильный трафик. Перед установкой клиент проверит подпись описания выпуска и контрольную сумму файла. Отключите VPN и подтвердите установку.</p><p>Чтобы проверить вручную или отключить автообновление, откройте «Обновления Test Client» в настройках. В Windows этот раздел находится на вкладке «Вид», а ручная проверка также доступна в трее.</p></details>
-      <details><summary>Как обновиться с предыдущей версии?</summary><p>На Android откройте APK поверх Test Client 0.15 или 0.20. В Windows завершите работу старой версии, в том числе в трее. Установите Test Client под той же учётной записью Windows. Test Client использует сохранённые настройки и список серверов.</p></details>
-      <details><summary>Как управлять VPN из трея Windows?</summary><p>Щёлкните правой кнопкой мыши по значку T рядом с часами, чтобы подключиться, отключиться, открыть настройки или выйти. Жёлтая метка означает подключение, зелёная — активное соединение. Левый щелчок возвращает окно.</p></details>
-      <details><summary>Как закрыть или удалить приложение в Windows?</summary><p>По умолчанию кнопка закрытия скрывает окно в трей. Для полного выхода выберите «Выйти» в меню значка T. Удалить Test Client можно в разделе «Приложения» параметров Windows. Данные подписки и настройки сохранятся в профиле пользователя.</p></details>
-    </div>
-  </section>
-  <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">Test Client</a><a href="#install">Скачать Test Client</a></footer>
-</body>
+    </dialog>
+  </body>
 </html>
